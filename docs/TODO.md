@@ -68,6 +68,7 @@ Phases match `../../ROADMAP.md`. Phase 1 is detailed; later phases stay short un
 ## chore: release (phase 6)
 
 - [ ] ci: build the ISO and publish it with checksums
+  - Status: workflow written (`.github/workflows/release.yml`), never run on GitHub; the ISO tag is `v<VERSION_ID>` from the branding `os-release`.
   - Do: load the `ci` skill; a workflow that builds packages and the ISO and attaches the ISO and `SHA256SUMS` to a GitHub Release on a tag.
   - Done when: a tag produces a downloadable ISO that boots in a VM.
   - Check: download the release ISO and boot it.
