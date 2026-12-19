@@ -10,3 +10,15 @@ Build (as root, from any directory; the working tree is kept in `/root/nexonix-b
     wsl -d Debian --user root -- sh "/mnt/c/Workspace/Projects/Programming/Nexonix Project/Nexonix_Linux/build/build.sh"
 
 The ISO lands in `build/out/`.
+
+## Trying a package in a running VM
+
+Build the packages, then serve them to the VM (QEMU's user network reaches the host at 10.0.2.2):
+
+    wsl -d Debian --user root -- sh "/mnt/c/Workspace/Projects/Programming/Nexonix Project/Nexonix_Linux/packages/build.sh"
+    wsl -d Debian --user root -- sh -c "cd '/mnt/c/Workspace/Projects/Programming/Nexonix Project/Nexonix_Linux/build/config/packages.chroot' && python3 -m http.server 8000"
+
+In the VM terminal:
+
+    wget http://10.0.2.2:8000/nexonix-welcome_0.1.0_amd64.deb
+    sudo apt install ./nexonix-welcome_0.1.0_amd64.deb
