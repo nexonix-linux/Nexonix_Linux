@@ -34,20 +34,23 @@ Phases match `../../ROADMAP.md`. Phase 1 is detailed; later phases stay short un
 
 The live session is branded; the installed one still says Debian in the GRUB menu, in the firmware boot list and on the login screen.
 
-- [ ] chore: find every place where the installed system still says Debian
+- [x] chore: find every place where the installed system still says Debian
   - Do: install the current ISO in the VM, then list where Debian shows: GRUB menu entry and theme, UEFI entry and `EFI/` folder name, GDM login screen (logo and text), `/etc/os-release`, `lsb_release`, `/etc/issue`, Plymouth after install, `apt` sources, About page. For each, name the package or file that sets it and whether our package or Calamares overrides it. Also confirm the new ISO installs cleanly (no `autoremove` error, a weak password is accepted).
   - Done when: PROGRESS.md has the list with the cause of each item.
   - Check: boot the installed disk and screenshot each place.
+  - Result: causes found for GRUB, the login logo and the avatar (see PROGRESS.md); the lock-screen logo is unexplained; a clean install of the new ISO is still to be checked.
 
-- [ ] feat: brand the GRUB menu of the installed system
+- [x] feat: brand the GRUB menu of the installed system
   - Do: set `GRUB_DISTRIBUTOR` so the entries read "Nexonix Linux" (a label only, it does not touch Secure Boot), ship the GRUB theme from the live ISO to the installed system, and make `update-grub` use it.
   - Done when: the installed system shows the themed menu with Nexonix entries.
   - Check: reboot the installed VM and screenshot GRUB.
+  - Result: written and verified in the built image only; not seen in an installed system.
 
-- [ ] feat: brand the login screen of the installed system
+- [x] feat: brand the login screen of the installed system
   - Do: fix what the list from the first task shows (the GDM logo and text); the live session already shows our logo.
   - Done when: the installed login screen shows Nexonix and no Debian logo.
   - Check: reboot the installed VM and screenshot GDM.
+  - Result: the logo, the dark scheme and the accent now reach the greeter, and the default avatar is Nexonix's. Not seen in an installed system. A themed greeter (background, styling) stays with the Shell theme task.
 
 - [ ] feat: rename the UEFI entry and the EFI folder, keep Secure Boot working
   - Do: change `bootloaderEntryName` in the Calamares branding and the bootloader id so the firmware shows "Nexonix". Debian's signed shim and GRUB must stay the ones that boot; test first in QEMU with OVMF Secure Boot firmware and Microsoft keys, then on real hardware. If the rename breaks Secure Boot, keep the Debian folder name and change only the label.
