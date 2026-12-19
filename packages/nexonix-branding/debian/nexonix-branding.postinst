@@ -1,7 +1,6 @@
 #!/bin/sh
 set -e
 if [ "$1" = configure ]; then
-	dconf update
 	plymouth-set-default-theme nexonix
 	if ls /boot/initrd.img-* >/dev/null 2>&1; then
 		update-initramfs -u

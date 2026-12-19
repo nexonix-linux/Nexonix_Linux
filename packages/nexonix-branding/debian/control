@@ -8,7 +8,7 @@ Rules-Requires-Root: no
 
 Package: nexonix-branding
 Architecture: all
-Depends: ${misc:Depends}, plymouth, dconf-cli, fastfetch
+Depends: ${misc:Depends}, plymouth, fastfetch
 Description: Nexonix Linux branding
  Identity files (os-release, issue), logo, wallpaper, boot splash, login
  screen logo and fastfetch configuration for Nexonix Linux.
