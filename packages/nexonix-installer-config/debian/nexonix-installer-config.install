@@ -1,4 +1,6 @@
 files/* /
 build/logo.png usr/share/calamares/branding/nexonix/
+art/installer-icon.svg usr/share/icons/hicolor/scalable/apps/
+build/installer-icon.png usr/share/calamares/branding/nexonix/
 build/welcome.png usr/share/calamares/branding/nexonix/
 build/slide1.png usr/share/calamares/branding/nexonix/

@@ -23,7 +23,7 @@ sidebar: widget
 navigation: widget
 images:
     productLogo:         "logo.png"
-    productIcon:         "logo.png"
+    productIcon:         "installer-icon.png"
     productWelcome:      "welcome.png"
 slideshow:               "show.qml"
 style:
