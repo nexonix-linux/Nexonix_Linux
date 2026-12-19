@@ -6,5 +6,9 @@ if [ "$1" = remove ] || [ "$1" = disappear ]; then
 			dpkg-divert --package nexonix-branding --rename --quiet --remove "$f"
 		fi
 	done
+	if dpkg-statoverride --list /etc/grub.d/05_debian_theme >/dev/null 2>&1; then
+		dpkg-statoverride --remove /etc/grub.d/05_debian_theme
+		chmod 755 /etc/grub.d/05_debian_theme
+	fi
 fi
 #DEBHELPER#
