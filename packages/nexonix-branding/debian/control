@@ -1,0 +1,14 @@
+Source: nexonix-branding
+Section: misc
+Priority: optional
+Maintainer: Nexonix Linux <packages@nexonix.invalid>
+Build-Depends: debhelper-compat (= 13), librsvg2-bin
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: nexonix-branding
+Architecture: all
+Depends: ${misc:Depends}, plymouth, dconf-cli, fastfetch
+Description: Nexonix Linux branding
+ Identity files (os-release, issue), logo, wallpaper, boot splash, login
+ screen logo and fastfetch configuration for Nexonix Linux.

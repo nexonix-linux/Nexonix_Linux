@@ -1,0 +1,10 @@
+#!/usr/bin/make -f
+%:
+	dh $@
+
+override_dh_auto_build:
+	mkdir -p build
+	rsvg-convert art/wallpaper.svg -o build/nexonix-wallpaper.png
+	rsvg-convert art/plymouth-logo.svg -o build/logo.png
+	rsvg-convert art/bar.svg -o build/bar.png
+	rsvg-convert art/track.svg -o build/track.png
