@@ -3,5 +3,6 @@ firmware-linux
 firmware-misc-nonfree
 firmware-realtek
 firmware-iwlwifi
+sudo
 nexonix-branding
 nexonix-installer-config
