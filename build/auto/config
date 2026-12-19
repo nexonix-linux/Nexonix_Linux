@@ -10,5 +10,6 @@ lb config noauto \
 	--iso-application "Nexonix Linux" \
 	--iso-volume "NEXONIX" \
 	--chroot-squashfs-compression-type xz \
+	--debootstrap-options "--include=ca-certificates" \
 	--bootappend-live "boot=live components quiet splash hostname=nexonix username=nexonix user-fullname=Nexonix" \
 	"${@}"
