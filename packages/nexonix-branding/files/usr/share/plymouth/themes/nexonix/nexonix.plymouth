@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Nexonix
+Description=Nexonix boot splash
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/nexonix
+ScriptFile=/usr/share/plymouth/themes/nexonix/nexonix.script
