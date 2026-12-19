@@ -11,4 +11,4 @@ Architecture: all
 Depends: ${misc:Depends}, plymouth, fastfetch
 Description: Nexonix Linux branding
  Identity files (os-release, issue), logo, wallpaper, boot splash, login
- screen logo and fastfetch configuration for Nexonix Linux.
+ screen logo, GRUB theme, default avatar and fastfetch configuration for Nexonix Linux.

@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 if [ "$1" = install ] || [ "$1" = upgrade ]; then
-	for f in /usr/lib/os-release /etc/issue /etc/issue.net; do
+	for f in /usr/lib/os-release /etc/issue /etc/issue.net /etc/skel/.face; do
 		if [ "$(dpkg-divert --listpackage "$f")" != nexonix-branding ]; then
 			dpkg-divert --package nexonix-branding --rename --quiet --add --divert "$f.debian" "$f"
 		fi
