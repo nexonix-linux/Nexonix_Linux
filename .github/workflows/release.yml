@@ -1,0 +1,107 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  NAME: ${{ github.event.repository.name }}
+  VERSION_COMMAND: grep '^VERSION_ID=' packages/nexonix-branding/files/usr/lib/os-release | cut -d'"' -f2
+  CHECK_COMMAND: shellcheck build/build.sh build/auto/config packages/build.sh scripts/ci.sh
+  BUILD_COMMAND: docker run --rm --privileged -v "$PWD:/src" -w /src debian:13 sh scripts/ci.sh
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.read.outputs.version }}
+      release: ${{ steps.read.outputs.release }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: read
+        run: |
+          version=$(${{ env.VERSION_COMMAND }})
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if git ls-remote --exit-code --tags origin "refs/tags/v$version" > /dev/null; then
+            echo "Tag v$version already exists, nothing to release"
+            echo "release=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "release=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  check:
+    needs: version
+    if: needs.version.outputs.release == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: ${{ env.CHECK_COMMAND }}
+
+  build:
+    needs: [version, check]
+    if: needs.version.outputs.release == 'true'
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          # optional field `args` is available to BUILD_COMMAND as $ARGS
+          - { target: amd64, os: ubuntu-latest, file: build/out/live-image-amd64.hybrid.iso, archive: iso }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache
+      - run: ${{ env.BUILD_COMMAND }}
+        env:
+          TARGET: ${{ matrix.target }}
+          ARGS: ${{ matrix.args }}
+      - name: Package
+        run: |
+          name="${{ env.NAME }}-v${{ needs.version.outputs.version }}-${{ matrix.target }}"
+          if [ "${{ matrix.archive }}" = iso ]; then
+            # An ISO is already compressed, and a release asset must stay under 2 GiB.
+            [ "$(stat -c %s "${{ matrix.file }}")" -lt 2147483648 ] || { echo "ISO is over the 2 GiB release asset limit" >&2; exit 1; }
+            cp "${{ matrix.file }}" "$name.iso"
+            sha256sum "$name.iso" > "$name.iso.sha256"
+            exit 0
+          fi
+          mkdir "$name"
+          cp "${{ matrix.file }}" README.md LICENSE "$name/"
+          if [ "${{ matrix.archive }}" = zip ]; then
+            if command -v zip > /dev/null; then zip -qr "$name.zip" "$name"; else 7z a -tzip "$name.zip" "$name" > /dev/null; fi
+          else
+            tar czf "$name.tar.gz" "$name"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target }}
+          path: |
+            ${{ env.NAME }}-v*.${{ matrix.archive }}
+            ${{ env.NAME }}-v*.sha256
+          if-no-files-found: error
+
+  release:
+    needs: [version, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v${{ needs.version.outputs.version }}" dist/* \
+            --repo "${{ github.repository }}" \
+            --target "${{ github.sha }}" \
+            --title "v${{ needs.version.outputs.version }}" \
+            --generate-notes

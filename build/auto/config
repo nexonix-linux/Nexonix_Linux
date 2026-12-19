@@ -9,5 +9,6 @@ lb config noauto \
 	--binary-image iso-hybrid \
 	--iso-application "Nexonix Linux" \
 	--iso-volume "NEXONIX" \
+	--debootstrap-options "--include=ca-certificates" \
 	--bootappend-live "boot=live components quiet splash hostname=nexonix username=nexonix user-fullname=Nexonix" \
 	"${@}"
