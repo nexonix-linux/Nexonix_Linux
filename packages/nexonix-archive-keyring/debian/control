@@ -1,0 +1,14 @@
+Source: nexonix-archive-keyring
+Section: misc
+Priority: optional
+Maintainer: Nexonix Linux <packages@nexonix.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: nexonix-archive-keyring
+Architecture: all
+Depends: ${misc:Depends}
+Description: Nexonix Linux package archive key and source
+ The signing key and APT source of the Nexonix package repository, so the
+ system receives updates of Nexonix packages through apt.
