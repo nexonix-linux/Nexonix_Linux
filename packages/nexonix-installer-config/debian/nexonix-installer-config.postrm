@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 if [ "$1" = remove ] || [ "$1" = disappear ]; then
-	for f in /etc/calamares/settings.conf /usr/share/applications/calamares-install-debian.desktop; do
+	for f in /etc/calamares/settings.conf /etc/calamares/modules/users.conf /usr/share/applications/calamares-install-debian.desktop; do
 		if [ "$(dpkg-divert --listpackage "$f")" = nexonix-installer-config ]; then
 			dpkg-divert --package nexonix-installer-config --rename --quiet --remove "$f"
 		fi

@@ -1,1 +1,2 @@
 usr/share/nexonix-installer/settings.conf etc/calamares/settings.conf
+usr/share/nexonix-installer/users.conf etc/calamares/modules/users.conf
