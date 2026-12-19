@@ -22,3 +22,7 @@ In the VM terminal:
 
     wget http://10.0.2.2:8000/nexonix-welcome_0.1.0_amd64.deb
     sudo apt install ./nexonix-welcome_0.1.0_amd64.deb
+
+## Shared clipboard
+
+`run-vm.sh` connects the guest to the host clipboard through QEMU's `qemu-vdagent`; the guest needs `spice-vdagent` (it is in the ISO package list; in an older install run `sudo apt install spice-vdagent` once and restart the VM). Through WSLg the clipboard reaches Windows as well.

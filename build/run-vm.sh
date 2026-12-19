@@ -16,4 +16,7 @@ exec qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 3072 \
 	-drive if=pflash,format=raw,file=/root/nexonix-vars.fd \
 	-drive file="$disk",if=virtio \
 	"$@" \
+	-device virtio-serial-pci \
+	-chardev qemu-vdagent,id=vdagent,name=vdagent,clipboard=on,mouse=off \
+	-device virtserialport,chardev=vdagent,name=com.redhat.spice.0 \
 	-device virtio-vga -display gtk -device qemu-xhci -device usb-tablet

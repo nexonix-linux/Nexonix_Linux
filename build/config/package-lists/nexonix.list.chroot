@@ -4,6 +4,7 @@ firmware-misc-nonfree
 firmware-realtek
 firmware-iwlwifi
 sudo
+spice-vdagent
 nexonix-branding
 nexonix-installer-config
 nexonix-welcome
