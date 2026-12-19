@@ -1,0 +1,34 @@
+---
+componentName:   nexonix
+welcomeStyleCalamares: true
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 800px,580px
+windowPlacement: center
+strings:
+    productName:         Nexonix Linux
+    shortProductName:    Nexonix
+    version:             0.1
+    shortVersion:        0.1
+    versionedName:       Nexonix Linux 0.1
+    shortVersionedName:  Nexonix 0.1
+    # Debian's signed GRUB expects its own EFI directory; Secure Boot is untested with another id
+    bootloaderEntryName: Debian
+    productUrl:          ""
+    supportUrl:          ""
+    knownIssuesUrl:      ""
+    releaseNotesUrl:     ""
+    donateUrl:           ""
+sidebar: widget
+navigation: widget
+images:
+    productLogo:         "logo.png"
+    productIcon:         "logo.png"
+    productWelcome:      "welcome.png"
+slideshow:               "show.qml"
+style:
+   SidebarBackground:        "#111513"
+   SidebarText:              "#e6eae7"
+   SidebarTextCurrent:       "#111513"
+   SidebarBackgroundCurrent: "#3df27a"
+slideshowAPI: 2

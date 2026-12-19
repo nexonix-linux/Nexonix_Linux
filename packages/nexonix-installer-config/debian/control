@@ -1,0 +1,14 @@
+Source: nexonix-installer-config
+Section: misc
+Priority: optional
+Maintainer: Nexonix Linux <packages@nexonix.invalid>
+Build-Depends: debhelper-compat (= 13), librsvg2-bin, fonts-dejavu-core
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: nexonix-installer-config
+Architecture: all
+Depends: ${misc:Depends}, calamares-settings-debian (>= 13), nexonix-branding
+Description: Nexonix Linux installer configuration
+ Calamares branding, slideshow and launcher for Nexonix Linux, on top of
+ Debian's live installer settings.

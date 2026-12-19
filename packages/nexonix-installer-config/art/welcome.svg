@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 457 300" width="457" height="300">
+  <rect width="457" height="300" fill="#111513"/>
+  <g transform="translate(168 40) scale(0.48)">
+    <rect x="72" y="64" width="28" height="128" fill="#e6eae7"/>
+    <rect x="156" y="64" width="28" height="128" fill="#e6eae7"/>
+    <polygon points="72,64 104,64 184,192 152,192" fill="#3df27a"/>
+  </g>
+  <text x="228" y="215" text-anchor="middle" font-family="DejaVu Sans" font-size="32" fill="#e6eae7">Nexonix Linux</text>
+</svg>

@@ -1,0 +1,9 @@
+#!/usr/bin/make -f
+%:
+	dh $@
+
+override_dh_auto_build:
+	mkdir -p build
+	rsvg-convert -w 256 art/logo.svg -o build/logo.png
+	rsvg-convert art/welcome.svg -o build/welcome.png
+	rsvg-convert art/slide1.svg -o build/slide1.png
