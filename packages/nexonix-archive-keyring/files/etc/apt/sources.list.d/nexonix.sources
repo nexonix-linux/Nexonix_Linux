@@ -1,0 +1,5 @@
+Types: deb
+URIs: https://nexonix-linux.github.io/Nexonix_Docs/apt
+Suites: trixie
+Components: main
+Signed-By: /usr/share/keyrings/nexonix-archive-keyring.gpg
