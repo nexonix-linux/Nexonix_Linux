@@ -24,10 +24,35 @@ Phases match `../../ROADMAP.md`. Phase 1 is detailed; later phases stay short un
 
 ## feat: installer (phase 1)
 
-- [ ] feat: install Nexonix to disk with a branded Calamares
+- [x] feat: install Nexonix to disk with a branded Calamares
   - Do: add `calamares` and a Nexonix Calamares configuration (modules sequence, branding directory with name, logo, colours, and a small slideshow) as `packages/nexonix-installer-config/`. Add an "Install Nexonix" desktop launcher for the live user. Enable UEFI (ESP) partitioning. After install the system must boot, log in with the created user, and show Nexonix branding. Make sure the live-only packages (live-config, the installer launcher) are removed from the installed system.
   - Done when: in a UEFI VM, the whole install runs from the live ISO to a blank virtual disk and the installed system boots into GNOME.
   - Check: install in the VM, reboot without the ISO, log in, run `fastfetch`.
+  - Result: the install ran to the end and the installed system booted with Nexonix in `os-release` and the branding packages `ii`. The `autoremove` error at the end was caused by `sudo` (fixed by keeping `sudo` in the ISO) and weak passwords are allowed; neither fix has been checked in a clean install of the new ISO yet. The installed system still shows Debian in GRUB, the UEFI entry and the login screen: see the next section.
+
+## feat: identity of the installed system (phase 2)
+
+The live session is branded; the installed one still says Debian in the GRUB menu, in the firmware boot list and on the login screen.
+
+- [ ] chore: find every place where the installed system still says Debian
+  - Do: install the current ISO in the VM, then list where Debian shows: GRUB menu entry and theme, UEFI entry and `EFI/` folder name, GDM login screen (logo and text), `/etc/os-release`, `lsb_release`, `/etc/issue`, Plymouth after install, `apt` sources, About page. For each, name the package or file that sets it and whether our package or Calamares overrides it. Also confirm the new ISO installs cleanly (no `autoremove` error, a weak password is accepted).
+  - Done when: PROGRESS.md has the list with the cause of each item.
+  - Check: boot the installed disk and screenshot each place.
+
+- [ ] feat: brand the GRUB menu of the installed system
+  - Do: set `GRUB_DISTRIBUTOR` so the entries read "Nexonix Linux" (a label only, it does not touch Secure Boot), ship the GRUB theme from the live ISO to the installed system, and make `update-grub` use it.
+  - Done when: the installed system shows the themed menu with Nexonix entries.
+  - Check: reboot the installed VM and screenshot GRUB.
+
+- [ ] feat: brand the login screen of the installed system
+  - Do: fix what the list from the first task shows (the GDM logo and text); the live session already shows our logo.
+  - Done when: the installed login screen shows Nexonix and no Debian logo.
+  - Check: reboot the installed VM and screenshot GDM.
+
+- [ ] feat: rename the UEFI entry and the EFI folder, keep Secure Boot working
+  - Do: change `bootloaderEntryName` in the Calamares branding and the bootloader id so the firmware shows "Nexonix". Debian's signed shim and GRUB must stay the ones that boot; test first in QEMU with OVMF Secure Boot firmware and Microsoft keys, then on real hardware. If the rename breaks Secure Boot, keep the Debian folder name and change only the label.
+  - Done when: the firmware boot list shows Nexonix and the system boots with Secure Boot on.
+  - Check: boot in the Secure Boot VM, then on a real machine.
 
 ## feat: desktop defaults (phase 2)
 
@@ -53,10 +78,10 @@ Phases match `../../ROADMAP.md`. Phase 1 is detailed; later phases stay short un
   - Done when: the same ISO installs and gives a working desktop with accelerated graphics on one AMD and one NVIDIA machine.
   - Check: run the ISO on both machines; record results in PROGRESS.md.
 
-- [ ] feat: brand GRUB and the UEFI entry of the installed system, add the Plymouth password prompt
-  - Do: ship a GRUB theme for the installed system and decide how to change the menu name and UEFI entry (`GRUB_DISTRIBUTOR`, `bootloader-id`) without breaking Secure Boot, which expects Debian's signed shim and GRUB at their Debian paths. Add the password function to the Plymouth script for encrypted disks.
-  - Done when: the installed system shows Nexonix in the GRUB menu and the firmware boot list and still boots with Secure Boot on, on real hardware.
-  - Check: install on a real machine with Secure Boot enabled.
+- [ ] feat: add the Plymouth password prompt
+  - Do: add the password function to the Plymouth script for encrypted disks.
+  - Done when: an installed system with an encrypted disk shows the Nexonix prompt.
+  - Check: install with disk encryption in the VM.
 
 ## feat: own packages and repository (phase 4)
 
@@ -64,6 +89,7 @@ Phases match `../../ROADMAP.md`. Phase 1 is detailed; later phases stay short un
   - Do: build `.deb` files in CI, publish a signed repository (GitHub Pages or a release asset index), add the repository and its key to the ISO and installed systems through a package, and package Nexonix Clipboard. Clipboard needs its Wayland solution first; if it is not ready, ship it anyway marked experimental and say so in the Welcome app.
   - Done when: `apt install nexonix-clipboard` works on an installed system and updates arrive through `apt upgrade`.
   - Check: install in VM, bump the package version, run `apt upgrade`.
+  - Result: done so far: `Nexonix_Docs` publishes the signed repository, `nexonix-archive-keyring` installs the key and source, the ISO takes `nexonix-welcome` from it, and Welcome has its own release pipeline. Left: `apt upgrade` check on an installed system, release pipelines for `nexonix-branding` and `nexonix-installer-config` so they move into the repository, and Clipboard.
 
 ## chore: release (phase 6)
 
