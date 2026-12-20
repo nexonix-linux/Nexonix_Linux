@@ -1,6 +1,6 @@
 desktop-image: "../splash.png"
-desktop-color: "#111513"
-title-color: "#e6eae7"
+desktop-color: "#0E0F10"
+title-color: "#EBEDEE"
 title-font: "Unifont Regular 16"
 title-text: ""
 message-font: "Unifont Regular 16"
@@ -13,7 +13,7 @@ terminal-font: "Unifont Regular 16"
         height = 20
         text = "@KEYMAP_SHORT@"
         align = "center"
-        color = "#8a918d"
+        color = "#8E9397"
         font = "Unifont Regular 16"
 }
 
@@ -22,9 +22,9 @@ terminal-font: "Unifont Regular 16"
         width = 80%
         top = 52%
         height = 48%-80
-        item_color = "#8a918d"
+        item_color = "#8E9397"
         item_font = "Unifont Regular 16"
-        selected_item_color = "#3df27a"
+        selected_item_color = "#5ED99E"
         selected_item_font = "Unifont Regular 16"
         item_height = 16
         item_padding = 0
@@ -41,9 +41,9 @@ terminal-font: "Unifont Regular 16"
         height = 16
         width = 70%
         font = "Unifont Regular 16"
-        text_color = "#111513"
-        fg_color = "#3df27a"
-        bg_color = "#333735"
-        border_color = "#484d4a"
+        text_color = "#06100B"
+        fg_color = "#5ED99E"
+        bg_color = "#34373A"
+        border_color = "#34373A"
         text = "@TIMEOUT_NOTIFICATION_LONG@"
 }

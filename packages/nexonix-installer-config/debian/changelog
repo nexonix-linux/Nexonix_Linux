@@ -1,3 +1,9 @@
+nexonix-installer-config (0.1.1) trixie; urgency=medium
+
+  * Redraw the installer logo, icon, welcome image and slide in the Nexonix icon style and move the colours to the theme palette.
+
+ -- Nexonix Linux <packages@nexonix.invalid>  Sun, 20 Dec 2026 22:00:00 +0000
+
 nexonix-installer-config (0.1.0) trixie; urgency=medium
 
   * Initial release.

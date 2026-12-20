@@ -12,7 +12,7 @@ Presentation
     }
 
     Slide {
-        Rectangle { anchors.fill: parent; color: "#111513" }
+        Rectangle { anchors.fill: parent; color: "#0E0F10" }
         Image {
             id: logo
             source: "slide1.png"
@@ -23,7 +23,7 @@ Presentation
         Text {
             anchors.horizontalCenter: logo.horizontalCenter
             anchors.top: logo.bottom
-            color: "#e6eae7"
+            color: "#EBEDEE"
             text: qsTr("Welcome to Nexonix Linux.<br/>" +
                   "The rest of the installation is automated and should complete in a few minutes.")
             wrapMode: Text.WordWrap
