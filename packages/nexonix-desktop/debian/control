@@ -1,0 +1,23 @@
+Source: nexonix-desktop
+Section: metapackages
+Priority: optional
+Maintainer: Nexonix Linux <packages@nexonix.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: nexonix-desktop
+Architecture: all
+Depends: ${misc:Depends}, gnome-core, nexonix-desktop-settings, nexonix-branding, nexonix-theme,
+ nexonix-welcome, nexonix-archive-keyring, gnome-tweaks, gnome-shell-extension-prefs, sudo,
+ firmware-linux, firmware-misc-nonfree, firmware-realtek, firmware-iwlwifi
+Description: Nexonix Linux desktop
+ Everything an installed Nexonix Linux system has: GNOME, the Nexonix theme,
+ branding, settings and apps, and the firmware packages. Adding a dependency
+ here brings it to installed systems with the next upgrade.
+
+Package: nexonix-desktop-settings
+Architecture: all
+Depends: ${misc:Depends}, gnome-shell
+Description: Nexonix Linux desktop defaults
+ GSettings overrides: favourite apps and window buttons.
