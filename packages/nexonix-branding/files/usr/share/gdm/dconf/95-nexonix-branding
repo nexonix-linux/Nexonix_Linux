@@ -1,6 +1,0 @@
-[org/gnome/login-screen]
-logo='/usr/share/nexonix/login-logo.png'
-
-[org/gnome/desktop/interface]
-color-scheme='prefer-dark'
-accent-color='green'

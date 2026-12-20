@@ -1,9 +1,0 @@
-files/* /
-art/nexonix-logo.svg usr/share/icons/hicolor/scalable/apps/
-build/nexonix-wallpaper.png usr/share/backgrounds/nexonix/
-build/logo.png usr/share/plymouth/themes/nexonix/
-build/bar.png usr/share/plymouth/themes/nexonix/
-build/track.png usr/share/plymouth/themes/nexonix/
-build/background.png usr/share/grub/themes/nexonix/
-build/face.png usr/share/nexonix/
-build/login-logo.png usr/share/nexonix/
