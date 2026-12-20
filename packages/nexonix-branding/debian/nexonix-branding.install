@@ -6,3 +6,4 @@ build/bar.png usr/share/plymouth/themes/nexonix/
 build/track.png usr/share/plymouth/themes/nexonix/
 build/background.png usr/share/grub/themes/nexonix/
 build/face.png usr/share/nexonix/
+build/login-logo.png usr/share/nexonix/
