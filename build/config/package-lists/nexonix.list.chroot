@@ -1,14 +1,3 @@
-gnome-core
-firmware-linux
-firmware-misc-nonfree
-firmware-realtek
-firmware-iwlwifi
-sudo
-spice-vdagent
-nexonix-branding
+nexonix-desktop
 nexonix-installer-config
-nexonix-archive-keyring
-nexonix-welcome
-gnome-tweaks
-gnome-shell-extension-prefs
-nexonix-theme
+spice-vdagent

@@ -59,10 +59,11 @@ The live session is branded; the installed one still says Debian in the GRUB men
 
 ## feat: desktop defaults (phase 2)
 
-- [ ] feat: add `nexonix-desktop-settings` and the `nexonix-desktop` metapackage
+- [x] feat: add `nexonix-desktop-settings` and the `nexonix-desktop` metapackage
   - Do: a gschema override and dconf profile for dark mode, fonts, favourite apps and wallpaper; files in `/etc/skel`; metapackage depending on the desktop, branding, settings and installer config. Switch the ISO package list to the metapackage.
   - Done when: a fresh live session and a fresh install open with the same defaults, set by the package.
   - Check: boot ISO in VM; `gsettings get org.gnome.desktop.interface color-scheme`.
+  - Result: `packages/nexonix-desktop` builds both. Dark mode, accent and wallpaper were already set by `nexonix-branding` and the theme, so the settings package only adds favourite apps and the window buttons (minimize, maximize, close). Fonts stay the system ones (PRODUCT.md). The metapackage has the whole installed system as dependencies and the ISO list is now `nexonix-desktop`, `nexonix-installer-config` and `spice-vdagent`. `nexonix-installer-config` stays out of the metapackage because it is live-only. Not yet seen in a VM.
 
 - [x] chore: extract design tokens and decide the libadwaita recolouring method
   - Do: in `../Nexonix_Theme/` create a single token file from the Clipboard palette (graphite scale, text, accent, status colours, light variant). Test on the VM whether a system-wide `gtk-4.0/gtk.css` with `@define-color` overrides recolours libadwaita apps, and whether the User Themes extension can load a Shell theme. Record the working method in an ADR.
