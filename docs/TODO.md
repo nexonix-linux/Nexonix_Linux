@@ -97,6 +97,13 @@ The live session is branded; the installed one still says Debian in the GRUB men
   - Check: install in VM, bump the package version, run `apt upgrade`.
   - Result: done so far: `Nexonix_Docs` publishes the signed repository, `nexonix-archive-keyring` installs the key and source, the ISO takes `nexonix-welcome` from it, and Welcome has its own release pipeline. Left: `apt upgrade` check on an installed system, release pipelines for `nexonix-branding` and `nexonix-installer-config` so they move into the repository, and Clipboard.
 
+- [ ] ci: publish the packages of this repository through a rolling release
+  - Why: `nexonix-branding`, `nexonix-desktop`, `nexonix-desktop-settings` and `nexonix-archive-keyring` change installed systems, but are built only into the ISO, so installed systems never update them. `nexonix-installer-config` is live-only and stays out.
+  - Do: a pipeline (`ci` skill) that builds those packages and uploads all their `.deb` files to one release with the fixed tag `packages`, replacing the old files (`gh release upload --clobber`), separate from the ISO releases `v<VERSION_ID>`. The release must always hold every `.deb`, because `Nexonix_Docs` rebuilds the APT repository from the files of one release only. Make `apps.txt` accept a tag (`nexonix-linux/Nexonix_Linux packages`) and `scripts/build-site.sh` run `gh release download <tag>`. Fail the pipeline when a package changed but its `debian/changelog` version did not. Then let the ISO build take these packages from APT; keep the local `packages/build.sh` for trying a package in the VM.
+  - Done when: after bumping the version of `nexonix-desktop-settings`, an installed system receives it with `apt upgrade`, no new ISO needed.
+  - Check: install in the VM, bump the version, wait for the pipeline and the Pages workflow, run `apt upgrade`.
+  - Notes: `Nexonix_Docs` rebuilds on push and daily at 03:17, so an update can take up to a day unless the pipeline triggers it. Files in `/etc/skel` reach only new users; GRUB and Plymouth changes need `update-grub` and `update-initramfs` in the postinst and a reboot.
+
 ## chore: release (phase 6)
 
 - [ ] ci: build the ISO and publish it with checksums
