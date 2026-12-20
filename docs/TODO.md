@@ -77,6 +77,21 @@ The live session is branded; the installed one still says Debian in the GRUB men
   - Done when: default session uses both without any manual step.
   - Check: boot ISO in VM and screenshot desktop, Files, Settings, app grid.
 
+## style: the logo and the art built from it (phase 2)
+
+The N mark (and the Clipboard icon) still use the old palette: neon `#3DF27A`, flat stems, `#111513`. The icon style is in `../PRODUCT.md`; the restyled mark is drawn as `Nexonix_Icons/concepts/nexonix-mark.svg` (same geometry, mint and light gradients, one shadow, no border). Many things are built from the old mark, so do it as one pass.
+
+- [ ] style: redraw the N mark and replace every copy of it
+  - Do: take the approved mark and update: `assets/icon/icon.svg` here and in `Nexonix_Welcome`; in `nexonix-branding` (`Nexonix_Core`) `nexonix-logo.svg` (the `nexonix-logo` icon Welcome shows), `face.svg`, `plymouth-logo.svg`, `login-logo.svg`, `grub-background.svg` and the glow and accent in `wallpaper.svg`, `bar.svg` (the Plymouth progress bar `#3DF27A`); in `nexonix-installer-config` the Calamares `logo`, `welcome` and the slides; the fastfetch colours; `Nexonix_Docs/site/icons/` and the favicon; the README icons. Plain-colour places (GRUB, Plymouth bar, login logo) use mint `#5ED99E` flat, not gradients, because they are drawn small or by a bitmap font.
+  - Why one pass: the PNGs are rendered at build time from these files, so a partial update shows two greens side by side in the boot chain.
+  - Done when: GRUB, Plymouth, login, installer, Welcome and the wallpaper show the same mark and one green.
+  - Check: rebuild the ISO and screenshot each stage in the VM. Raise the versions of `nexonix-branding` and `nexonix-installer-config`; edit the site in `dev` first (`../RELEASING.md`).
+  - Notes: GRUB cannot show gradients on its own text, check the logo bitmap at the menu size; Plymouth needs `update-initramfs` after the package upgrade; the Welcome icon is installed by `nexonix-branding`, so its change reaches installed systems through `apt upgrade` only after the Core release.
+
+- [ ] style: redraw the Nexonix Clipboard icon and its tray icon
+  - Do: use the variant picked from `Nexonix_Icons/concepts/clipboard/`; the tray icon is the same shape in one colour; `src-tauri/icons/` is generated from `assets/icon/` (see its AGENTS.md); the popup colours are a separate task in `../Nexonix_Clipboard/docs/TODO.md` (tokens).
+  - Done when: the app icon, the tray icon and the installer icon match the new style.
+
 ## chore: hardware (phase 3)
 
 - [ ] chore: boot and install on real AMD and NVIDIA machines
