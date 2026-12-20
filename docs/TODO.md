@@ -102,6 +102,7 @@ The live session is branded; the installed one still says Debian in the GRUB men
   - Decision: they live in `../Nexonix_Core` with one version per package and a release that holds all `.deb` files (see its AGENTS.md and `../RELEASING.md`). `nexonix-installer-config` is live-only and stays here.
   - Result: `Nexonix_Core` has the packages, the pipeline and its own TODO (first release, the upgrade check). Left here, after the first Core release is in the APT repository: delete `packages/nexonix-branding`, `packages/nexonix-desktop` and `packages/nexonix-archive-keyring`; make `packages/build.sh` build only `nexonix-installer-config`; let the ISO take the others from APT (package list and `archives`); give the ISO its own version source instead of `VERSION_ID` of the branding `os-release` in `release.yml`; update SPEC, ADR 0002, GLOSSARY, README and `build/README.md` paths.
   - Done when: a local ISO build installs the four packages from APT and `nexonix-desktop` plus Photos come with it.
+  - Result: the packages are moved and the ISO build takes them from APT. A local build (20 Dec 2026) has `nexonix-branding` 0.1.1, `nexonix-desktop` and `-settings` 0.1.2, `nexonix-photos`, `nexonix-theme` and `nexonix-welcome` as `ii`, and `dpkg --audit` is clean; the ISO is 1.80 GiB. Not run in a VM yet.
   - Check: `dpkg -l "nexonix-*"` in the built chroot shows `ii` for each.
 
 ## feat: Nexonix Photos in the system (phase 4)
