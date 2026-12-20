@@ -10,3 +10,4 @@ override_dh_auto_build:
 	rsvg-convert art/track.svg -o build/track.png
 	rsvg-convert art/grub-background.svg -o build/background.png
 	rsvg-convert art/face.svg -o build/face.png
+	rsvg-convert art/login-logo.svg -o build/login-logo.png

@@ -1,5 +1,5 @@
 [org/gnome/login-screen]
-logo='/usr/share/icons/hicolor/scalable/apps/nexonix-logo.svg'
+logo='/usr/share/nexonix/login-logo.png'
 
 [org/gnome/desktop/interface]
 color-scheme='prefer-dark'
