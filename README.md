@@ -1,5 +1,9 @@
 # Nexonix Linux
 
+<p align="center">
+  <img src="assets/icon/icon.svg" alt="Nexonix Clipboard icon" width="50%">
+</p>
+
 A Debian-based GNOME distribution where the system, theme, icons and apps are designed as one piece, instead of a stock GNOME with a new wallpaper.
 
 ## Overview
