@@ -104,6 +104,19 @@ The live session is branded; the installed one still says Debian in the GRUB men
   - Check: install in the VM, bump the version, wait for the pipeline and the Pages workflow, run `apt upgrade`.
   - Notes: `Nexonix_Docs` rebuilds on push and daily at 03:17, so an update can take up to a day unless the pipeline triggers it. Files in `/etc/skel` reach only new users; GRUB and Plymouth changes need `update-grub` and `update-initramfs` in the postinst and a reboot.
 
+## feat: Nexonix Photos in the system (phase 4)
+
+- [ ] feat: ship Nexonix Photos and make it the default image app
+  - Do: add `nexonix-photos` to the `Depends` of `nexonix-desktop`; in `nexonix-desktop-settings` ship a default-application list that maps `image/jpeg`, `image/png`, `image/gif`, `image/webp`, `image/bmp`, `image/tiff`, `image/avif`, `image/heic`, `image/heif` and `image/svg+xml` to `com.nexonix.Photos.desktop`; optionally add that launcher to `favorite-apps`. Loupe stays installed for now.
+  - Done when: in the VM a double click on a `.jpg` in Files opens Nexonix Photos, and `apt upgrade` brings Photos to an installed system.
+  - Check: install in the VM, run `xdg-mime query default image/jpeg`.
+
+- [ ] chore: remove Loupe (later, after Photos has been used every day)
+  - Why later: `gnome-core` depends on `loupe (>= 47)` and nothing else needs Loupe, so a plain removal takes `gnome-core` and `nexonix-desktop` with it. The gain is small (one duplicate launcher and some space), and Photos has no Library thumbnails for HEIC, AVIF and SVG yet, so Loupe is still the fallback.
+  - Do: pick one. (a) In `nexonix-desktop` add `Provides: loupe (= 48)`, `Conflicts: loupe` and `Replaces: loupe`, so `gnome-core` stays satisfied and keeps tracking Debian. The version is required: with an unversioned `Provides` apt still installs Loupe (checked with `apt-get -s` on trixie). (b) Replace `gnome-core` in `nexonix-desktop` by its dependencies listed one by one without Loupe, as `Nexonix_Photos/docs/SPEC.md` proposes; it costs a manual sync with each `gnome-core` change.
+  - Done when: a fresh install has no `loupe`, and an upgrade of an installed system removes it without removing `gnome-core`.
+  - Check: `apt-get -s install ./nexonix-desktop.deb` on trixie for the fresh case. The upgrade case is not tried yet.
+
 ## chore: release (phase 6)
 
 - [ ] ci: build the ISO and publish it with checksums
