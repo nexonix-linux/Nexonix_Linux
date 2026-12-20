@@ -16,7 +16,7 @@ The project is early. A branded live ISO builds and boots in a VM. The installer
 
 - Live GNOME session on Debian stable, UEFI hybrid ISO
 - Nexonix identity: `os-release`, `issue`, fastfetch, boot menu, Plymouth splash, wallpaper and login logo
-- Behaviour lives in packages under `packages/`; the ISO configuration only selects them
+- Behaviour lives in packages from [Nexonix_Core](https://github.com/nexonix-linux/Nexonix_Core) and the APT repository; the ISO configuration only selects them
 - Planned: Calamares installer, desktop defaults, GNOME theme and icon pack, own APT repository, NVIDIA driver auto-install, Secure Boot through Debian's signed shim
 
 ## Technologies Used
@@ -33,7 +33,7 @@ Nexonix Linux is based on Debian and is not affiliated with or endorsed by the D
 
 ```
 build/       live-build configuration, build.sh and run-vm.sh (ISO output goes to build/out/, never committed)
-packages/    Nexonix packages: nexonix-branding, nexonix-installer-config, build.sh
+packages/    the live-only package nexonix-installer-config and build.sh; the other Nexonix packages come from the APT repository
 docs/        SPEC, TODO, PROGRESS, GLOSSARY and architecture decisions (docs/adr/)
 ```
 

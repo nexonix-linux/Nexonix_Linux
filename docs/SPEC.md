@@ -24,7 +24,7 @@ A bootable, installable GNOME distribution based on Debian stable, with its own 
 - Base: Debian stable (13 "trixie" at the time of writing; verify in the first task). See `adr/0001-debian-base.md`.
 - Build: `live-build` inside Debian in WSL2 (or a container if WSL2 cannot do it). Config in `build/`, output ISO is never committed.
 - Installer: Calamares from Debian repositories, configured and branded through a Nexonix package.
-- Behaviour lives in packages built from `packages/`: `nexonix-branding`, `nexonix-desktop-settings`, a metapackage `nexonix-desktop` that depends on everything the system should have. See `adr/0002-behaviour-in-packages.md`.
+- Behaviour lives in packages built in `Nexonix_Core`: `nexonix-branding`, `nexonix-desktop-settings`, a metapackage `nexonix-desktop` that depends on everything the system should have. See `adr/0002-behaviour-in-packages.md`.
 - Test order: QEMU/UEFI on Windows (or Hyper-V/VirtualBox), then a USB stick on real hardware.
 - Release artifacts go to GitHub Releases; checksums published with each ISO.
 

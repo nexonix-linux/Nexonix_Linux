@@ -1,5 +1,7 @@
 # Building the ISO
 
+The ISO takes every Nexonix package except `nexonix-installer-config` from the APT repository, so release a changed package in `Nexonix_Core` and wait for the Pages workflow of `Nexonix_Docs` before building.
+
 Needs Debian 13 with `live-build`, `debootstrap`, `squashfs-tools`, `xorriso`, `rsync`. On Windows use WSL2:
 
     wsl --install -d Debian --no-launch
@@ -13,10 +15,10 @@ The ISO lands in `build/out/`.
 
 ## Trying a package in a running VM
 
-Build the packages, then serve them to the VM (QEMU's user network reaches the host at 10.0.2.2):
+Build the packages (system packages: `scripts/build.sh` in `Nexonix_Core`, output in its `out/`), then serve them to the VM (QEMU's user network reaches the host at 10.0.2.2):
 
-    wsl -d Debian --user root -- sh "/mnt/c/Workspace/Projects/Programming/Nexonix Project/Nexonix_Linux/packages/build.sh"
-    wsl -d Debian --user root -- sh -c "cd '/mnt/c/Workspace/Projects/Programming/Nexonix Project/Nexonix_Linux/build/config/packages.chroot' && python3 -m http.server 8000"
+    wsl -d Debian --user root -- sh "/mnt/c/Workspace/Projects/Programming/Nexonix Project/Nexonix_Core/scripts/build.sh"
+    wsl -d Debian --user root -- sh -c "cd '/mnt/c/Workspace/Projects/Programming/Nexonix Project/Nexonix_Core/out' && python3 -m http.server 8000"
 
 In the VM terminal:
 
