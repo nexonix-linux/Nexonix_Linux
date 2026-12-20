@@ -8,3 +8,5 @@ override_dh_auto_build:
 	rsvg-convert art/plymouth-logo.svg -o build/logo.png
 	rsvg-convert art/bar.svg -o build/bar.png
 	rsvg-convert art/track.svg -o build/track.png
+	rsvg-convert art/grub-background.svg -o build/background.png
+	rsvg-convert art/face.svg -o build/face.png

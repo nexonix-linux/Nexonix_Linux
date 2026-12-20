@@ -1,2 +1,6 @@
 [org/gnome/login-screen]
 logo='/usr/share/icons/hicolor/scalable/apps/nexonix-logo.svg'
+
+[org/gnome/desktop/interface]
+color-scheme='prefer-dark'
+accent-color='green'
