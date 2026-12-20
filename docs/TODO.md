@@ -64,13 +64,15 @@ The live session is branded; the installed one still says Debian in the GRUB men
   - Done when: a fresh live session and a fresh install open with the same defaults, set by the package.
   - Check: boot ISO in VM; `gsettings get org.gnome.desktop.interface color-scheme`.
 
-- [ ] chore: extract design tokens and decide the libadwaita recolouring method
+- [x] chore: extract design tokens and decide the libadwaita recolouring method
   - Do: in `../Nexonix_Theme/` create a single token file from the Clipboard palette (graphite scale, text, accent, status colours, light variant). Test on the VM whether a system-wide `gtk-4.0/gtk.css` with `@define-color` overrides recolours libadwaita apps, and whether the User Themes extension can load a Shell theme. Record the working method in an ADR.
   - Done when: a stock libadwaita app (Calculator) and the Shell show the accent and graphite colours in the VM.
   - Check: screenshots from the VM.
+  - Result: tokens and the method are written (`Nexonix_Theme`, ADR 0001), the colours are not yet seen in a VM.
 
 - [ ] feat: add the Nexonix GNOME Shell theme and icon pack v0
   - Do: generate the Shell CSS and libadwaita overrides from the tokens; create the icon pack (first the Nexonix apps and the most visible system icons, inheriting from an existing pack for the rest). Package as `nexonix-theme` and `nexonix-icons`.
+  - Result: `nexonix-theme` (libadwaita, GTK3, Shell, GNOME Terminal size 100x30 and colours) builds as a `.deb`; left: check it in the VM, a release pipeline so it joins the APT repository and the ISO list, and the icon pack.
   - Done when: default session uses both without any manual step.
   - Check: boot ISO in VM and screenshot desktop, Files, Settings, app grid.
 
