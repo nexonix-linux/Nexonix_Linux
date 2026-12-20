@@ -10,7 +10,7 @@ permissions:
 
 env:
   NAME: ${{ github.event.repository.name }}
-  VERSION_COMMAND: grep '^VERSION_ID=' packages/nexonix-branding/files/usr/lib/os-release | cut -d'"' -f2
+  VERSION_COMMAND: cat build/VERSION
   CHECK_COMMAND: shellcheck build/build.sh build/auto/config packages/build.sh scripts/ci.sh
   BUILD_COMMAND: docker run --rm --privileged -v "$PWD:/src" -w /src debian:13 sh scripts/ci.sh
 
