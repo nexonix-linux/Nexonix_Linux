@@ -72,7 +72,7 @@ The live session is branded; the installed one still says Debian in the GRUB men
 
 - [ ] feat: add the Nexonix GNOME Shell theme and icon pack v0
   - Do: generate the Shell CSS and libadwaita overrides from the tokens; create the icon pack (first the Nexonix apps and the most visible system icons, inheriting from an existing pack for the rest). Package as `nexonix-theme` and `nexonix-icons`.
-  - Result: `nexonix-theme` (libadwaita, GTK3, Shell, GNOME Terminal size 100x30 and colours) builds as a `.deb`; left: check it in the VM, a release pipeline so it joins the APT repository and the ISO list, and the icon pack.
+  - Result: `nexonix-theme` (dark and light libadwaita/GTK3, dark and light Shell, GNOME Terminal size 100x30 and colours, `nexonix-theme-sync` for the switch) is checked in the VM and has a release pipeline in `Nexonix_Theme` that has not run on GitHub yet. Left: after the first release add `nexonix-linux/Nexonix_Theme` to `Nexonix_Docs/apps.txt`, add `nexonix-theme` to the ISO package list, and the icon pack.
   - Done when: default session uses both without any manual step.
   - Check: boot ISO in VM and screenshot desktop, Files, Settings, app grid.
 
