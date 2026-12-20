@@ -6,5 +6,8 @@ if [ "$1" = install ] || [ "$1" = upgrade ]; then
 			dpkg-divert --package nexonix-branding --rename --quiet --add --divert "$f.debian" "$f"
 		fi
 	done
+	if [ "$(dpkg-divert --listpackage /etc/grub.d/05_debian_theme)" != nexonix-branding ]; then
+		dpkg-divert --package nexonix-branding --rename --quiet --add --divert /usr/share/nexonix/05_debian_theme.debian /etc/grub.d/05_debian_theme
+	fi
 fi
 #DEBHELPER#

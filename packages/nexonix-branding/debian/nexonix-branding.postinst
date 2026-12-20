@@ -1,9 +1,6 @@
 #!/bin/sh
 set -e
 if [ "$1" = configure ]; then
-	if ! dpkg-statoverride --list /etc/grub.d/05_debian_theme >/dev/null; then
-		dpkg-statoverride --update --add root root 0644 /etc/grub.d/05_debian_theme
-	fi
 	plymouth-set-default-theme nexonix
 	if ls /boot/initrd.img-* >/dev/null 2>&1; then
 		update-initramfs -u
