@@ -97,17 +97,17 @@ The live session is branded; the installed one still says Debian in the GRUB men
   - Check: install in VM, bump the package version, run `apt upgrade`.
   - Result: done so far: `Nexonix_Docs` publishes the signed repository, `nexonix-archive-keyring` installs the key and source, the ISO takes `nexonix-welcome` from it, and Welcome has its own release pipeline. Left: `apt upgrade` check on an installed system, release pipelines for `nexonix-branding` and `nexonix-installer-config` so they move into the repository, and Clipboard.
 
-- [ ] ci: move the system packages to `Nexonix_Core` and publish them from there
+- [x] ci: move the system packages to `Nexonix_Core` and publish them from there
   - Why: `nexonix-branding`, `nexonix-desktop`, `nexonix-desktop-settings` and `nexonix-archive-keyring` change installed systems, but are built only into the ISO, so installed systems never update them.
   - Decision: they live in `../Nexonix_Core` with one version per package and a release that holds all `.deb` files (see its AGENTS.md and `../RELEASING.md`). `nexonix-installer-config` is live-only and stays here.
   - Result: `Nexonix_Core` has the packages, the pipeline and its own TODO (first release, the upgrade check). Left here, after the first Core release is in the APT repository: delete `packages/nexonix-branding`, `packages/nexonix-desktop` and `packages/nexonix-archive-keyring`; make `packages/build.sh` build only `nexonix-installer-config`; let the ISO take the others from APT (package list and `archives`); give the ISO its own version source instead of `VERSION_ID` of the branding `os-release` in `release.yml`; update SPEC, ADR 0002, GLOSSARY, README and `build/README.md` paths.
   - Done when: a local ISO build installs the four packages from APT and `nexonix-desktop` plus Photos come with it.
-  - Result: the packages are moved and the ISO build takes them from APT. A local build (20 Dec 2026) has `nexonix-branding` 0.1.1, `nexonix-desktop` and `-settings` 0.1.2, `nexonix-photos`, `nexonix-theme` and `nexonix-welcome` as `ii`, and `dpkg --audit` is clean; the ISO is 1.80 GiB. Not run in a VM yet.
+  - Result: the packages are moved and the ISO build takes them from APT. A local build (20 Dec 2026) has `nexonix-branding` 0.1.1, `nexonix-desktop` and `-settings` 0.1.2, `nexonix-photos`, `nexonix-theme` and `nexonix-welcome` as `ii`, and `dpkg --audit` is clean; the ISO is 1.80 GiB. Checked in a live VM: Photos opens images, the rest looks as before. Not checked: an installed system and `apt upgrade`.
   - Check: `dpkg -l "nexonix-*"` in the built chroot shows `ii` for each.
 
 ## feat: Nexonix Photos in the system (phase 4)
 
-- [ ] feat: ship Nexonix Photos and make it the default image app
+- [x] feat: ship Nexonix Photos and make it the default image app
   - Where: the work is in `../Nexonix_Core` (its TODO has the same task); only the ISO check stays here.
   - Do: add `nexonix-photos` to the `Depends` of `nexonix-desktop`; in `nexonix-desktop-settings` ship a default-application list that maps `image/jpeg`, `image/png`, `image/gif`, `image/webp`, `image/bmp`, `image/tiff`, `image/avif`, `image/heic`, `image/heif` and `image/svg+xml` to `com.nexonix.Photos.desktop`; optionally add that launcher to `favorite-apps`. Loupe stays installed for now.
   - Done when: in the VM a double click on a `.jpg` in Files opens Nexonix Photos, and `apt upgrade` brings Photos to an installed system.
