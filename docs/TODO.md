@@ -88,9 +88,10 @@ The N mark (and the Clipboard icon) still use the old palette: neon `#3DF27A`, f
   - Check: rebuild the ISO and screenshot each stage in the VM. Raise the versions of `nexonix-branding` and `nexonix-installer-config`; edit the site in `dev` first (`../RELEASING.md`).
   - Notes: GRUB cannot show gradients on its own text, check the logo bitmap at the menu size; Plymouth needs `update-initramfs` after the package upgrade; the Welcome icon is installed by `nexonix-branding`, so its change reaches installed systems through `apt upgrade` only after the Core release.
 
-- [ ] style: redraw the Nexonix Clipboard icon and its tray icon
+- [x] style: redraw the Nexonix Clipboard icon and its tray icon
   - Do: use the variant picked from `Nexonix_Icons/concepts/clipboard/`; the tray icon is the same shape in one colour; `src-tauri/icons/` is generated from `assets/icon/` (see its AGENTS.md); the popup colours are a separate task in `../Nexonix_Clipboard/docs/TODO.md` (tokens).
   - Done when: the app icon, the tray icon and the installer icon match the new style.
+  - Result: the "board" variant is `Nexonix_Clipboard/assets/icon/icon.svg`, `src-tauri/icons/` is regenerated, and `tray-symbolic.svg` (one colour, checked at 16 and 22 px) is drawn for the GNOME Shell indicator of the Wayland task. The tray itself still shows the colour app icon (`lib.rs` uses the default window icon), which is right on Windows; the symbolic file is used when the extension indicator exists. The site icon in `Nexonix_Docs` is updated in `dev`.
 
 ## chore: hardware (phase 3)
 
